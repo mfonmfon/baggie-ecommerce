@@ -8,13 +8,16 @@ import { useState } from "react"
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   return (
-    
+
     <main className="min-h-screen bg-white">
       {/* Header */}
       <header className="border-b border-gray-200 sticky top-0 z-50 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
         {/* Left: Logo */}
-        <div className="text-lg font-bold text-black whitespace-nowrap">LUXE BAGS</div>
+        <div className="font-bold text-black whitespace-nowrap text-base sm:text-lg md:text-xl lg:text-xl">
+          LUXE BAGS
+    </div>
+
 
         {/* Right: Country selector + Sign in */}
         <div className="flex items-center gap-3 sm:gap-4">

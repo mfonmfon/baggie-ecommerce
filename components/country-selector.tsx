@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
 import { ChevronDown } from "lucide-react"
 import { useCountry, COUNTRIES } from "@/context/country-context"
 
@@ -20,20 +20,39 @@ const COUNTRY_FLAGS: Record<string, string> = {
 export default function CountrySelector() {
   const { country, setCountry } = useCountry()
   const [isOpen, setIsOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
 
   const currentCountry = COUNTRIES.find((c) => c.code === country)
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false)
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => document.removeEventListener("mousedown", handleClickOutside)
+  }, [])
+
   return (
-    <div className="relative">
+    <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 hover:border-gray-300 transition-colors text-sm font-medium text-black w-full sm:w-auto"
+        className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-gray-200 hover:border-gray-300 transition-colors text-sm font-medium text-black w-full bg-white"
+        style={{ minWidth: "150px" }}
       >
-        <span className="text-lg">{COUNTRY_FLAGS[country] || "🌍"}</span>
-        <span className="truncate">{currentCountry?.name}</span>
-        <ChevronDown size={16} />
+        <div className="flex items-center gap-2">
+          <span className="text-lg">{COUNTRY_FLAGS[country] || "🌍"}</span>
+          <span className="truncate">{currentCountry?.name}</span>
+        </div>
+        <ChevronDown
+          size={16}
+          className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+        />
       </button>
 
+      {/* Dropdown */}
       {isOpen && (
         <div className="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
           <div className="max-h-64 overflow-y-auto">
