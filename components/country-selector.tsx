@@ -27,10 +27,10 @@ export default function CountrySelector() {
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 hover:border-gray-300 transition-colors text-sm font-medium text-black"
+        className="flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 hover:border-gray-300 transition-colors text-sm font-medium text-black w-full sm:w-auto"
       >
         <span className="text-lg">{COUNTRY_FLAGS[country] || "🌍"}</span>
-        {currentCountry?.name}
+        <span className="truncate">{currentCountry?.name}</span>
         <ChevronDown size={16} />
       </button>
 

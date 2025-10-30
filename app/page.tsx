@@ -1,24 +1,38 @@
 "use client"
 import Link from "next/link"
-import { ChevronRight } from "lucide-react"
+import { ChevronRight, Menu, X} from "lucide-react"
 import CountrySelector from "@/components/country-selector"
 import HeroSection from "@/components/hero-section"
+import { useState } from "react"
 
 export default function Home() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   return (
+    
     <main className="min-h-screen bg-white">
       {/* Header */}
       <header className="border-b border-gray-200 sticky top-0 z-50 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-          <div className="text-lg font-bold text-black">LUXE BAGS</div>
-          <div className="flex items-center gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+        {/* Left: Logo */}
+        <div className="text-lg font-bold text-black whitespace-nowrap">LUXE BAGS</div>
+
+        {/* Right: Country selector + Sign in */}
+        <div className="flex items-center gap-3 sm:gap-4">
+          <div className="min-w-[150px]">
+            {/* Prevents layout shift when dropdown opens */}
             <CountrySelector />
-            <Link href="/auth/login" className="text-sm font-medium text-black hover:text-gray-600">
-              Sign In
-            </Link>
           </div>
+
+          <Link
+            href="/auth/login"
+            className="text-sm font-medium text-black hover:text-gray-600 transition-colors"
+          >
+            Sign In
+          </Link>
         </div>
-      </header>
+      </div>
+    </header>
+
 
       {/* Hero Section */}
       <HeroSection />
